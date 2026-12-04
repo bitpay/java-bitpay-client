@@ -9,8 +9,13 @@ concurrency:
   group: documentation
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   javadoc:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
 
     steps:
