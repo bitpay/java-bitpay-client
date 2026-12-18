@@ -101,7 +101,6 @@ public class KeyUtils {
      * @throws IOException the io exception
      */
     public static ECKey loadEcKey() throws IOException {
-        FileInputStream fileInputStream;
         File file;
 
         if (KeyUtils.privateKey == null) {
@@ -109,6 +108,20 @@ public class KeyUtils {
         } else {
             file = new File(KeyUtils.privateKey);
         }
+
+        return loadEcKey(file);
+    }
+
+    /**
+     * Load EC key from the given file.
+     * It does not read or change the key file selected by other KeyUtils methods.
+     *
+     * @param file the private key file
+     * @return the ec key
+     * @throws IOException the io exception
+     */
+    public static ECKey loadEcKey(File file) throws IOException {
+        FileInputStream fileInputStream;
 
         byte[] bytes = new byte[(int) file.length()];
 

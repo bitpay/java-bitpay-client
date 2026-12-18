@@ -26,7 +26,6 @@ import org.apache.http.message.BasicNameValuePair;
  */
 public class SettlementClient implements ResourceClient {
 
-    private static SettlementClient instance;
     private final BitPayClient bitPayClient;
     private final TokenContainer accessTokens;
 
@@ -46,6 +45,7 @@ public class SettlementClient implements ResourceClient {
 
     /**
      * Factory method for Settlement Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @param accessTokens Access Tokens
@@ -55,11 +55,7 @@ public class SettlementClient implements ResourceClient {
         BitPayClient bitPayClient,
         TokenContainer accessTokens
     ) {
-        if (Objects.isNull(instance)) {
-            instance = new SettlementClient(bitPayClient, accessTokens);
-        }
-
-        return instance;
+        return new SettlementClient(bitPayClient, accessTokens);
     }
 
     /**

@@ -32,7 +32,6 @@ import org.apache.http.message.BasicNameValuePair;
  */
 public class RefundClient implements ResourceClient {
 
-    private static RefundClient instance;
     private final BitPayClient bitPayClient;
     private final TokenContainer accessTokens;
     private final GuidGenerator guidGenerator;
@@ -56,6 +55,7 @@ public class RefundClient implements ResourceClient {
 
     /**
      * Factory method for Bill Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @param accessTokens Access Tokens
@@ -67,11 +67,7 @@ public class RefundClient implements ResourceClient {
         final TokenContainer accessTokens,
         final GuidGenerator guidGenerator
     ) {
-        if (Objects.isNull(instance)) {
-            instance = new RefundClient(bitPayClient, accessTokens, guidGenerator);
-        }
-
-        return instance;
+        return new RefundClient(bitPayClient, accessTokens, guidGenerator);
     }
 
     /**

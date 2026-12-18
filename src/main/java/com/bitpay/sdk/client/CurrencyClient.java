@@ -21,7 +21,6 @@ import java.util.Objects;
  */
 public class CurrencyClient implements ResourceClient {
 
-    private static CurrencyClient instance;
     private final BitPayClient bitPayClient;
     private List<Map<String, String>> currenciesInfo;
 
@@ -40,17 +39,14 @@ public class CurrencyClient implements ResourceClient {
 
     /**
      * Factory method for Currency Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @return CurrencyClient
      * @throws BitPayGenericException BitPayGenericException class
      */
     public static CurrencyClient getInstance(BitPayClient bitPayClient) throws BitPayGenericException {
-        if (Objects.isNull(instance)) {
-            instance = new CurrencyClient(bitPayClient);
-        }
-
-        return instance;
+        return new CurrencyClient(bitPayClient);
     }
 
     /**

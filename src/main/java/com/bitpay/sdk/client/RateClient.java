@@ -14,14 +14,12 @@ import com.bitpay.sdk.util.JsonMapperFactory;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * The type Rate client.
  */
 public class RateClient implements ResourceClient {
 
-    private static RateClient instance;
     private final BitPayClient bitPayClient;
 
     /**
@@ -35,16 +33,13 @@ public class RateClient implements ResourceClient {
 
     /**
      * Factory method for Rate Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @return RateClient
      */
     public static RateClient getInstance(BitPayClient bitPayClient) {
-        if (Objects.isNull(instance)) {
-            instance = new RateClient(bitPayClient);
-        }
-
-        return instance;
+        return new RateClient(bitPayClient);
     }
 
     /**

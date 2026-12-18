@@ -30,7 +30,6 @@ import org.apache.http.message.BasicNameValuePair;
  */
 public class PayoutClient implements ResourceClient {
 
-    private static PayoutClient instance;
     private final BitPayClient bitPayClient;
     private final TokenContainer accessTokens;
 
@@ -47,17 +46,14 @@ public class PayoutClient implements ResourceClient {
 
     /**
      * Factory method for Bill Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @param accessTokens Access Tokens
      * @return PayoutClient
      */
     public static PayoutClient getInstance(BitPayClient bitPayClient, TokenContainer accessTokens) {
-        if (Objects.isNull(instance)) {
-            instance = new PayoutClient(bitPayClient, accessTokens);
-        }
-
-        return instance;
+        return new PayoutClient(bitPayClient, accessTokens);
     }
 
     /**
