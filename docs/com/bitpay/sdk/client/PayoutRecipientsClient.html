@@ -213,7 +213,8 @@ implements <a href="../../../../com/bitpay/sdk/client/ResourceClient.html" title
 <pre>public static&nbsp;<a href="../../../../com/bitpay/sdk/client/PayoutRecipientsClient.html" title="class in com.bitpay.sdk.client">PayoutRecipientsClient</a>&nbsp;getInstance(<a href="../../../../com/bitpay/sdk/client/BitPayClient.html" title="class in com.bitpay.sdk.client">BitPayClient</a>&nbsp;bitPayClient,
                                                  <a href="../../../../com/bitpay/sdk/util/TokenContainer.html" title="class in com.bitpay.sdk.util">TokenContainer</a>&nbsp;accessTokens,
                                                  <a href="../../../../com/bitpay/sdk/util/GuidGenerator.html" title="class in com.bitpay.sdk.util">GuidGenerator</a>&nbsp;guidGenerator)</pre>
-<div class="block">Factory method for Bill Client.</div>
+<div class="block">Factory method for Bill Client.
+ Returns a new instance on every call, so Client objects never share credentials or endpoints.</div>
 <dl>
 <dt><span class="paramLabel">Parameters:</span></dt>
 <dd><code>bitPayClient</code> - BitPay Client</dd>
