@@ -29,7 +29,6 @@ import org.apache.http.message.BasicNameValuePair;
  */
 public class PayoutGroupClient implements ResourceClient {
 
-    private static PayoutGroupClient instance;
     private final BitPayClient bitPayClient;
     private final TokenContainer accessTokens;
 
@@ -46,17 +45,14 @@ public class PayoutGroupClient implements ResourceClient {
 
     /**
      * Factory method for Payout Group Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @param accessTokens Access Tokens
      * @return PayoutGroupClient
      */
     public static PayoutGroupClient getInstance(BitPayClient bitPayClient, TokenContainer accessTokens) {
-        if (Objects.isNull(instance)) {
-            instance = new PayoutGroupClient(bitPayClient, accessTokens);
-        }
-
-        return instance;
+        return new PayoutGroupClient(bitPayClient, accessTokens);
     }
 
     /**

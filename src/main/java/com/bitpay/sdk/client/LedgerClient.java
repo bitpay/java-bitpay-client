@@ -26,7 +26,6 @@ import org.apache.http.message.BasicNameValuePair;
  */
 public class LedgerClient implements ResourceClient {
 
-    private static LedgerClient instance;
     private final BitPayClient bitPayClient;
     private final TokenContainer accessTokens;
 
@@ -46,6 +45,7 @@ public class LedgerClient implements ResourceClient {
 
     /**
      * Factory method for Ledger Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @param accessTokens Access Tokens
@@ -55,11 +55,7 @@ public class LedgerClient implements ResourceClient {
         BitPayClient bitPayClient,
         TokenContainer accessTokens
     ) {
-        if (Objects.isNull(instance)) {
-            instance = new LedgerClient(bitPayClient, accessTokens);
-        }
-
-        return instance;
+        return new LedgerClient(bitPayClient, accessTokens);
     }
 
     /**

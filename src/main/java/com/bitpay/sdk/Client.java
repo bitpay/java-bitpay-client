@@ -1490,10 +1490,10 @@ public class Client {
      * @throws BitPayGenericException BitPayGenericException class
      */
     protected ECKey getEcKey(PrivateKey privateKey) throws BitPayGenericException {
-        File privateKeyFile = new File(privateKey.value());
-        if (privateKeyFile.exists() && KeyUtils.privateKeyExists(privateKey.value().replace("\"", ""))) {
+        File privateKeyFile = new File(privateKey.value().replace("\"", ""));
+        if (privateKeyFile.isFile()) {
             try {
-                return KeyUtils.loadEcKey();
+                return KeyUtils.loadEcKey(privateKeyFile);
             } catch (Exception e) {
                 BitPayExceptionProvider.throwGenericExceptionWithMessage(LOAD_PRIVATE_KEY_EXCEPTION + e.getMessage());
             }
@@ -1517,10 +1517,11 @@ public class Client {
      */
     protected ECKey getEcKey(Config config) throws BitPayGenericException {
         try {
-            if (KeyUtils.privateKeyExists(
-                config.getEnvConfig(config.getEnvironment()).path("PrivateKeyPath").toString()
-                    .replace("\"", ""))) {
-                return KeyUtils.loadEcKey();
+            String privateKeyPath = config.getEnvConfig(config.getEnvironment()).path("PrivateKeyPath").toString()
+                .replace("\"", "");
+            File privateKeyFile = new File(privateKeyPath);
+            if (!privateKeyPath.isEmpty() && privateKeyFile.isFile()) {
+                return KeyUtils.loadEcKey(privateKeyFile);
             } else {
                 String keyHex =
                     config.getEnvConfig(config.getEnvironment()).path("PrivateKey").toString()

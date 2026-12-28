@@ -13,14 +13,12 @@ import com.bitpay.sdk.util.JsonMapperFactory;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * The type Wallet client.
  */
 public class WalletClient implements ResourceClient {
 
-    private static WalletClient instance;
     private final BitPayClient bitPayClient;
 
     /**
@@ -34,16 +32,13 @@ public class WalletClient implements ResourceClient {
 
     /**
      * Factory method for Wallet Client.
+     * Returns a new instance on every call, so Client objects never share credentials or endpoints.
      *
      * @param bitPayClient BitPay Client
      * @return WalletClient
      */
     public static WalletClient getInstance(BitPayClient bitPayClient) {
-        if (Objects.isNull(instance)) {
-            instance = new WalletClient(bitPayClient);
-        }
-
-        return instance;
+        return new WalletClient(bitPayClient);
     }
 
     /**
